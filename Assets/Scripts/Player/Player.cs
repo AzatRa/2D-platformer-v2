@@ -33,22 +33,30 @@ public class Player : MonoBehaviour
         if (!_groundDetector.IsGround)
         {
             if (_mover.GetRigidbodyVelocity().y > 0)
+            {
                 _isJumping = true;
+                _visualizer.SwitchAnimationJump(_isJumping);
+            }
             else
+            {
                 _isFalling = true;
+                _visualizer.SwitchAnimationFall(_isFalling);
+            }
+                
         }
         else
         {
             if (_moveDirection == Vector2.left || _moveDirection == Vector2.right)
+            {
                 _isRunning = true;
-
+                _visualizer.SwitchAnimationRun(_isRunning);
+            }
+            
             if (_moveDirection == Vector2.left)
                 _visualizer.GoLeft();
             else
                 _visualizer.GoRight();
         }
-
-        SwitchAnimation();
     }
 
     private void OnDestroy()
@@ -72,15 +80,12 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void SwitchAnimation()
-    {
-        _visualizer.SwitchAnimation(_isRunning, _isJumping, _isFalling);
-    }
-
     private void ResetState()
     {
         _isRunning = false;
         _isJumping = false;
         _isFalling = false;
+
+        _visualizer.ResetAnimation();
     }
 }
