@@ -3801,6 +3801,7 @@ GameObject:
   - component: {fileID: 2099924476}
   - component: {fileID: 2099924475}
   - component: {fileID: 2099924477}
+  - component: {fileID: 2099924478}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -3902,6 +3903,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _inputReader: {fileID: 1588102325}
   _mover: {fileID: 2099924476}
+  _jumper: {fileID: 2099924478}
   _groundDetector: {fileID: 2099924475}
   _visualizer: {fileID: 1619326252}
   _inventory: {fileID: 2099924477}
@@ -3931,7 +3933,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mover
   _moveSpeed: 5
   _moveLowSpeed: 1
-  _jumpForce: 30000
 --- !u!114 &2099924477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3944,6 +3945,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ac985e789f54346b5a9f70c0d1b2c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
+--- !u!114 &2099924478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099924466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f412e024c06b2a0478a59ebecf6107d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Jumper
+  _jumpForce: 30000
 --- !u!4 &2128038829 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4799048019463915277, guid: 8c41537e267564046ad5287097b108cf, type: 3}

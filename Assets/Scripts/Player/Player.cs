@@ -4,6 +4,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private InputReader _inputReader;
     [SerializeField] private Mover _mover;
+    [SerializeField] private Jumper _jumper;
     [SerializeField] private GroundDetector _groundDetector;
     [SerializeField] private PlayerVisualizer _visualizer;
     [SerializeField] private Inventory _inventory;
@@ -67,7 +68,7 @@ public class Player : MonoBehaviour
     {
         if (_groundDetector.IsGround)
         {
-            _mover.Jump();
+            _jumper.Jump(_mover.MoveDirection, _mover.MoveSpeed);
         }
     }
 
